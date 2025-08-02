@@ -1,0 +1,13 @@
+.DS_Store
+.DS_Store
+.vscode/settings.json
+data/.DS_Store
+src/__init__.py
+src/__pycache__/__init__.cpython-310.pyc
+*.pyc
+tests/__init__.py
+src/utils/validators.py
+src/__init__.py
+src/core/__init__.py
+scripts/run_benchmarks.py
+examples/performance_demo.py
