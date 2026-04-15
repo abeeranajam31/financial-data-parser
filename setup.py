@@ -1,17 +1,9 @@
 import os
-import pandas as pd
 
 from src.core.excel_processor import ExcelProcessor
 from src.core.type_detector import DataTypeDetector
 from src.core.data_storage import FinancialDataStore
-
-# Paths
-input_files = [
-    "/Users/apple/Downloads/financial-data-parser/data/sample/KH_Bank.XLSX",
-    "/Users/apple/Downloads/financial-data-parser/data/sample/Customer_Ledger_Entries_FULL.xlsx"
-]
-
-output_dir = "/Users/apple/Downloads/financial-data-parser/data/processed"
+from config.settings import INPUT_FILES, OUTPUT_DIR
 
 # Initialize components
 excel_processor = ExcelProcessor()
@@ -19,7 +11,7 @@ detector = DataTypeDetector()
 store = FinancialDataStore()
 
 # Load Excel files
-excel_processor.load_files(input_files)
+excel_processor.load_files(INPUT_FILES)
 
 # Process each sheet from each file
 for file_path, file_content in excel_processor.workbooks.items():
@@ -42,4 +34,4 @@ for file_path, file_content in excel_processor.workbooks.items():
 
 # Save all datasets to disk
 for dataset_name in store.data:
-    store.save_dataset(dataset_name, output_dir)
+    store.save_dataset(dataset_name, OUTPUT_DIR)
