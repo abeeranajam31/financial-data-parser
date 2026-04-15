@@ -1,6 +1,7 @@
-import pandas as pd
-from datetime import datetime
 import re
+
+import pandas as pd
+
 
 class DataTypeDetector:
     def __init__(self):
@@ -8,8 +9,8 @@ class DataTypeDetector:
 
     def analyze_column(self, data: pd.Series):
         """Main method to detect type of column data with confidence scores."""
-        sample_values = data.dropna().astype(str).head(50).tolist()  # Sample up to 50 non-null entries
-        
+        sample_values = data.dropna().astype(str).head(50).tolist()
+
         is_date, date_score = self.detect_date_format(sample_values)
         is_number, num_score = self.detect_number_format(sample_values)
         is_string, str_score, subtype = self.classify_string_type(sample_values)
@@ -47,7 +48,7 @@ class DataTypeDetector:
     def detect_number_format(self, values):
         match_count = 0
         for val in values:
-            val = val.replace(",", "").replace("$", "").replace("€", "").strip()
+            val = val.replace(",", "").replace("$", "").replace("\u20ac", "").strip()
             try:
                 float(val)
                 match_count += 1
