@@ -1,6 +1,8 @@
 import re
 from datetime import datetime, timedelta
+
 import pandas as pd
+
 
 class FormatParser:
     def __init__(self):
@@ -8,7 +10,8 @@ class FormatParser:
 
     def parse_amount(self, value, detected_format=None):
         """Parses financial amount strings into float."""
-        if pd.isna(value): return None
+        if pd.isna(value):
+            return None
         value = str(value).strip()
 
         # Handle negative in parentheses
@@ -25,7 +28,7 @@ class FormatParser:
             number, suffix = match.groups()
             try:
                 return float(number.replace(",", "")) * self.abbreviations[suffix.upper()]
-            except:
+            except Exception:
                 return None
 
         # Normalize and remove currency/locale symbols
@@ -37,11 +40,11 @@ class FormatParser:
         except ValueError:
             pass
 
-        # Try parsing European format (€1.234,56 -> 1234.56)
+        # Try parsing European format (e.g. 1.234,56 -> 1234.56)
         value = value.replace(".", "").replace(",", ".")
         try:
             return float(value)
-        except:
+        except ValueError:
             return None
 
     def normalize_currency(self, value):
@@ -51,7 +54,8 @@ class FormatParser:
 
     def parse_date(self, value, detected_format=None):
         """Parses diverse date formats."""
-        if pd.isna(value): return None
+        if pd.isna(value):
+            return None
         value = str(value).strip()
 
         # Excel serial number
@@ -59,7 +63,7 @@ class FormatParser:
             try:
                 base_date = datetime(1899, 12, 30)  # Excel's base date
                 return base_date + timedelta(days=int(value))
-            except:
+            except Exception:
                 return None
 
         # Known date formats
@@ -69,7 +73,7 @@ class FormatParser:
         for fmt in known_formats:
             try:
                 return datetime.strptime(value, fmt)
-            except:
+            except ValueError:
                 continue
 
         # Handle quarters: "Q1-24", "Quarter 1 2024"

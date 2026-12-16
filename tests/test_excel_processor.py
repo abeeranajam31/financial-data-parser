@@ -1,18 +1,24 @@
-import sys
-import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from src.core.excel_processor import ExcelProcessor# Define file paths
-file_paths = ["/Users/apple/Downloads/financial-data-parser/data/sample/KH_Bank.XLSX", "/Users/apple/Downloads/financial-data-parser/data/sample/Customer_Ledger_Entries_FULL.xlsx"]
+from config.settings import INPUT_FILES
+from src.core.excel_processor import ExcelProcessor
 
-# Create processor and load files
-processor = ExcelProcessor()
-processor.load_files(file_paths)
 
-# Display basic info
-processor.get_sheet_info()
+def test_load_files():
+    processor = ExcelProcessor()
+    processor.load_files(INPUT_FILES)
+    assert len(processor.workbooks) > 0, "No workbooks were loaded"
 
-# Preview top 5 rows of all sheets
-processor.preview_data()
 
-# Extract specific sheet data (optional)
-# extracted_data = processor.extract_data("Sheet1")
+def test_get_sheet_info(capsys):
+    processor = ExcelProcessor()
+    processor.load_files(INPUT_FILES)
+    processor.get_sheet_info()
+    captured = capsys.readouterr()
+    assert "Sheet:" in captured.out
+
+
+def test_preview_data(capsys):
+    processor = ExcelProcessor()
+    processor.load_files(INPUT_FILES)
+    processor.preview_data()
+    captured = capsys.readouterr()
+    assert len(captured.out) > 0

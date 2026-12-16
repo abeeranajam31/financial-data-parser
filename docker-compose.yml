@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  ledger-lab:
+    build: .
+    container_name: ledger-lab
+    env_file:
+      - .env
+    environment:
+      - LEDGER_LAB_BASE_DIR=/app
+      - LEDGER_LAB_INPUT_DIR=/app/data/sample
+      - LEDGER_LAB_OUTPUT_DIR=/app/data/processed
+      - LEDGER_LAB_TYPE_DETECT_SAMPLE_SIZE=50
+      - LEDGER_LAB_TYPE_DETECT_THRESHOLD=0.6
+      - LEDGER_LAB_PREVIEW_ROWS=5
+      - LEDGER_LAB_LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+    working_dir: /app
+    command: ["python", "setup.py"]

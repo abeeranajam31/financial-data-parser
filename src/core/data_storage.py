@@ -1,6 +1,9 @@
+import os
+
 import pandas as pd
 from collections import defaultdict
-import os 
+
+
 class FinancialDataStore:
     def __init__(self):
         self.data = {}         # Stores DataFrames
@@ -59,10 +62,6 @@ class FinancialDataStore:
         except Exception as e:
             print(f"Aggregation error: {e}")
             return pd.DataFrame()
-        
-
-
-    import os
 
     def save_dataset(self, dataset_name, output_dir):
         """
